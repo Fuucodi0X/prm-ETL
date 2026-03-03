@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified">
+  <xs:element name="AccountDemographics">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="AccountRecord" minOccurs="0" maxOccurs="unbounded">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="account_id" type="xs:long"/>
+              <xs:element name="account_number" type="xs:string"/>
+              <xs:element name="customer_code" type="xs:string"/>
+              <xs:element name="customer_first_name" type="xs:string"/>
+              <xs:element name="customer_last_name" type="xs:string"/>
+              <xs:element name="product_name" type="xs:string"/>
+              <xs:element name="product_category" type="xs:string"/>
+              <xs:element name="branch_code" type="xs:string"/>
+              <xs:element name="branch_name" type="xs:string"/>
+              <xs:element name="branch_region" type="xs:string"/>
+              <xs:element name="status_name" type="xs:string"/>
+              <xs:element name="status_group" type="xs:string"/>
+              <xs:element name="opened_date" type="xs:date"/>
+              <xs:element name="current_balance" type="xs:decimal"/>
+              <xs:element name="last_updated_at" type="xs:dateTime"/>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

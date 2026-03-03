@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified">
+  <xs:element name="DigitalDemographics">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="DigitalRecord" minOccurs="0" maxOccurs="unbounded">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="customer_id" type="xs:long"/>
+              <xs:element name="external_customer_code" type="xs:string"/>
+              <xs:element name="full_name" type="xs:string"/>
+              <xs:element name="email" type="xs:string"/>
+              <xs:element name="mobile_number" type="xs:string"/>
+              <xs:element name="preferred_channel" type="xs:string"/>
+              <xs:element name="app_platform" type="xs:string"/>
+              <xs:element name="login_frequency_30d" type="xs:int"/>
+              <xs:element name="device_type" type="xs:string"/>
+              <xs:element name="os_name" type="xs:string"/>
+              <xs:element name="trust_level" type="xs:string"/>
+              <xs:element name="email_opt_in" type="xs:boolean"/>
+              <xs:element name="sms_opt_in" type="xs:boolean"/>
+              <xs:element name="push_opt_in" type="xs:boolean"/>
+              <xs:element name="avg_session_minutes" type="xs:decimal"/>
+              <xs:element name="monthly_transactions" type="xs:int"/>
+              <xs:element name="product_views_30d" type="xs:int"/>
+              <xs:element name="churn_risk_score" type="xs:decimal"/>
+              <xs:element name="updated_at" type="xs:dateTime"/>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

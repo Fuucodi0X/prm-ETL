@@ -1,0 +1,19 @@
+runtime:
+  checkpoint_db_path: "./state/prm_etl_state.sqlite"
+  run_history_limit: 1000
+
+alerts: null
+
+sources:
+  oracle:
+    host: "oracle-db"
+    port: 1521
+    username: "ETL_DEMO"
+    password: "use-env-override"
+    service: "XEPDB1"
+  mysql:
+    host: "mysql-db"
+    port: 3306
+    username: "etl_user"
+    password: "use-env-override"
+    database: "prm"

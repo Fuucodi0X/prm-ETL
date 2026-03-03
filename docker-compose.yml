@@ -1,0 +1,72 @@
+services:
+  oracle-db:
+    image: gvenzl/oracle-xe:21-slim
+    container_name: prm_oracle_demo
+    ports:
+      - "1521:1521"
+    environment:
+      ORACLE_PASSWORD: oracle_sys_password
+      APP_USER: ETL_DEMO
+      APP_USER_PASSWORD: etl_demo_password
+    volumes:
+      - ./docker/oracle-init:/container-entrypoint-initdb.d
+    healthcheck:
+      test: ["CMD-SHELL", "echo 'SELECT 1 FROM dual;' | sqlplus -s ETL_DEMO/etl_demo_password@localhost/XEPDB1 >/dev/null || exit 1"]
+      interval: 20s
+      timeout: 10s
+      retries: 15
+
+  mysql-db:
+    image: mysql:8.0
+    container_name: prm_mysql_demo
+    ports:
+      - "3306:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: mysql_root_password
+      MYSQL_DATABASE: prm
+      MYSQL_USER: etl_user
+      MYSQL_PASSWORD: etl_password
+    command: ["--default-authentication-plugin=mysql_native_password"]
+    volumes:
+      - ./docker/mysql-init:/docker-entrypoint-initdb.d
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uetl_user", "-petl_password"]
+      interval: 10s
+      timeout: 5s
+      retries: 15
+
+  prm-etl:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: prm_etl_service
+    depends_on:
+      oracle-db:
+        condition: service_healthy
+      mysql-db:
+        condition: service_healthy
+    environment:
+      PRM_ETL_JOBS_CONFIG: /app/config/jobs.yaml
+      PRM_ETL_SYSTEM_CONFIG: /app/config/system.yaml
+      PRM_ETL_LOG_LEVEL: INFO
+      PRM_ETL_ORACLE_HOST: oracle-db
+      PRM_ETL_ORACLE_PORT: "1521"
+      PRM_ETL_ORACLE_USER: ETL_DEMO
+      PRM_ETL_ORACLE_PASSWORD: etl_demo_password
+      PRM_ETL_ORACLE_SERVICE: XEPDB1
+      PRM_ETL_MYSQL_HOST: mysql-db
+      PRM_ETL_MYSQL_PORT: "3306"
+      PRM_ETL_MYSQL_USER: etl_user
+      PRM_ETL_MYSQL_PASSWORD: etl_password
+      PRM_ETL_MYSQL_DATABASE: prm
+      PRM_ETL_SMTP_USER: ""
+      PRM_ETL_SMTP_PASSWORD: ""
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./config:/app/config
+      - ./sql:/app/sql
+      - ./schemas:/app/schemas
+      - ./state:/app/state
+      - ./out:/app/out
+    command: ["python", "-m", "prm_etl"]
