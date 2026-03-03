@@ -1,0 +1,13 @@
+.git
+.venv
+__pycache__
+.pytest_cache
+*.pyc
+*.pyo
+*.pyd
+state
+out
+tests
+docs
+deployment
+src/prm_etl.egg-info
