@@ -1,0 +1,16 @@
+[Unit]
+Description=PRM ETL Service
+After=network.target
+
+[Service]
+Type=simple
+User=prm_etl
+Group=prm_etl
+WorkingDirectory=/opt/prm-etl
+EnvironmentFile=/etc/prm-etl/prm-etl.env
+ExecStart=/opt/prm-etl/.venv/bin/python -m prm_etl
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
